@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KYC Basic</title>
+  <style>
+    body { font-family: -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 2rem; color: #111; }
+    .container { max-width: 820px; margin: 0 auto; }
+    h1 { margin: 0 0 1rem; font-size: 1.5rem; }
+    label { display: block; margin: 1rem 0 .5rem; font-weight: 600; }
+    input[type="file"], input[type="password"], input[type="number"] { width: 100%; padding: .75rem; border: 1px solid #e5e7eb; border-radius: 8px; }
+    .hint { color: #6b7280; font-size: .875rem; }
+    button { margin-top: 1rem; background: #0ea5e9; color: white; border: none; padding: .75rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #0284c7; }
+    .alert { padding: .75rem 1rem; border-radius: 8px; margin: 1rem 0; }
+    .error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .muted { color: #6b7280; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>KYC Basic (PAN + License + Cheque)</h1>
+    <p class="muted">Provide your Google Vision API key and upload the three images.</p>
+
+    {% if not available %}
+      <div class="alert error">KYC pipeline not available in this environment.</div>
+    {% endif %}
+    {% if error %}
+      <div class="alert error">{{ error }}</div>
+    {% endif %}
+
+    <form action="/kyc-basic/run" method="post" enctype="multipart/form-data">
+      <label for="api_key">Google Vision API Key</label>
+      <input id="api_key" name="api_key" type="password" placeholder="AIza..." required>
+      <p class="hint">The key is used only to call Google Vision OCR.</p>
+
+      <label for="threshold">Fuzzy Name Match Threshold (%)</label>
+      <input id="threshold" name="threshold" type="number" min="50" max="100" value="80" step="1">
+
+      <label for="pan">PAN Card Image</label>
+      <input id="pan" name="pan" type="file" accept=".png,.jpg,.jpeg" required>
+
+      <label for="license">License Image</label>
+      <input id="license" name="license" type="file" accept=".png,.jpg,.jpeg" required>
+
+      <label for="cheque">Cheque Image</label>
+      <input id="cheque" name="cheque" type="file" accept=".png,.jpg,.jpeg" required>
+
+      <button type="submit">Run KYC Verification</button>
+    </form>
+
+    <p style="margin-top:2rem;"><a href="/">← Back to portal</a></p>
+  </div>
+</body>
+</html>
+
+

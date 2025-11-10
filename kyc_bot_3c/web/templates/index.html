@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KYC Bot - Upload</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; color: #111; }
+    header { margin-bottom: 16px; }
+    .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; max-width: 900px; }
+    .hint { color: #4b5563; font-size: 14px; margin-top: 6px; }
+    .error { color: #b91c1c; background: #fee2e2; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; }
+    .success { color: #065f46; background: #d1fae5; border: 1px solid #a7f3d0; padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; }
+    input[type="file"] { padding: 10px 0; }
+    input[type="text"] { width: 100%; max-width: 420px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; }
+    button { background: #111827; color: #fff; padding: 10px 16px; border: 0; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #000; }
+    .env { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #f3f4f6; padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>KYC Bot – Document Analyzer</h2>
+    <p class="hint">Upload your page images and we’ll run the same pipeline and show the results.</p>
+  </header>
+  <section class="card">
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+    {% if has_api_key %}
+      <div class="success">OCR API key detected from environment (<span class="env">OCR_SPACE_API_KEY</span>).</div>
+    {% endif %}
+    <form action="/analyze" method="post" enctype="multipart/form-data">
+      <div style="margin-bottom: 12px;">
+        <label for="files"><strong>Images</strong> (PNG/JPG):</label><br/>
+        <input id="files" name="files" type="file" accept=".png,.jpg,.jpeg,.webp" multiple required />
+        <div class="hint">Use filenames like <span class="env">page_001.png</span>, <span class="env">page_012.png</span> so pages map correctly.</div>
+      </div>
+      <div style="margin-bottom: 12px;">
+        <label for="api_key_override"><strong>OCR API Key</strong> (optional):</label><br/>
+        <input id="api_key_override" name="api_key_override" type="text" placeholder="Leave empty to use OCR_SPACE_API_KEY env var" />
+      </div>
+      <button type="submit">Analyze</button>
+    </form>
+    <div class="hint" style="margin-top: 12px;">
+      {{ note }}
+    </div>
+  </section>
+</body>
+</html>
+
+

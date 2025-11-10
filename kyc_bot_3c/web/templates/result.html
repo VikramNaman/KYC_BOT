@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KYC Bot - Results</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; color: #111; }
+    header { margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+    a.btn { text-decoration: none; background: #111827; color: #fff; padding: 8px 12px; border-radius: 8px; }
+    a.btn:hover { background: #000; }
+    .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+    .error { color: #b91c1c; background: #fee2e2; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #f9fafb; }
+    .hint { color: #4b5563; font-size: 14px; margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .section-title { margin: 0 0 10px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data:;">
+</head>
+<body>
+  <header>
+    <h2 style="margin: 0;">KYC Bot – Results</h2>
+    <a href="/" class="btn">Start New Analysis</a>
+  </header>
+
+  {% if bad_names and bad_names|length > 0 %}
+    <div class="card">
+      <div class="error">
+        The following files were ignored because they don’t follow the required naming convention:
+        <div class="mono" style="margin-top: 4px;">{{ bad_names | join(', ') }}</div>
+      </div>
+      <div class="hint">Use filenames like <span class="mono">page_001.png</span>, <span class="mono">page_013.png</span> etc.</div>
+    </div>
+  {% endif %}
+
+  <div class="grid">
+    <section class="card">
+      <h3 class="section-title">Table 1: Licensee, Business, and Document Verification</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Verification Task</th>
+            <th>Extracted Value / Detail</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in table1_rows %}
+            <tr>
+              <td>{{ row.task }}</td>
+              <td>{{ row.detail }}</td>
+              <td>{{ row.result }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h3 class="section-title">Table 2: KPI Personnel Financial and Identity Details</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>KPI Name</th>
+            <th>Extracted Value / Detail</th>
+            <th>Naukar Nama Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in table2_rows %}
+            <tr>
+              <td>{{ row.kpi_name }}</td>
+              <td>{{ row.detail }}</td>
+              <td>{{ row.presence }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="hint" style="margin-top: 8px;">
+        For structured values (PAN, Account, IFSC, Bank/Branch), see the extraction block below.
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h3 class="section-title">Extraction (JSON)</h3>
+    <pre class="mono" style="white-space: pre-wrap;">{{ extracted | tojson(indent=2) }}</pre>
+  </section>
+
+  {% if signature_match %}
+    <section class="card">
+      <h3 class="section-title">Signature Match</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Comparison</th>
+            <th>Similarity Score</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{ signature_match.comparison }}</td>
+            <td>{{ signature_match.similarity }}</td>
+            <td>{{ signature_match.status }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="hint" style="margin-top: 8px;">
+        If OpenCV/Facenet isn't installed, this may show a skipped status. See README for optional dependencies.
+      </div>
+    </section>
+  {% endif %}
+</body>
+</html>
+
+

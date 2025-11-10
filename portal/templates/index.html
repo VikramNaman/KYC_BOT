@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KYC Unified Portal</title>
+  <style>
+    body { font-family: -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 2rem; color: #111; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    h1 { margin: 0 0 1rem; font-size: 1.75rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem; background: #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.04); }
+    .card h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+    .card p { margin: .25rem 0 .75rem; color: #374151; font-size: .95rem; min-height: 2.5rem; }
+    .btn { display: inline-block; background: #0ea5e9; color: white; text-decoration: none; padding: .5rem .75rem; border-radius: 8px; font-weight: 600; }
+    .btn:hover { background: #0284c7; }
+    .muted { color: #6b7280; font-size: .9rem; }
+    .disabled { opacity: .55; cursor: not-allowed; background: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>KYC Unified Portal</h1>
+    <p class="muted">One place to access all mini-apps.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>KYC Basic (PAN + License + Cheque)</h2>
+        <p>Upload 3 images and run fuzzy checks. Reuses the original pipeline.</p>
+        <a class="btn" href="/kyc-basic">Open</a>
+      </div>
+
+      <div class="card">
+        <h2>KYC v2 (Multi-document)</h2>
+        <p>Upload PAN, GST, Cheque, Excise License, Agreement; get a consolidated report.</p>
+        {% if available.v2 %}
+          <a class="btn" href="/v2/">Open</a>
+        {% else %}
+          <span class="btn disabled">Unavailable</span>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>KPI Analyzer (3a)</h2>
+        <p>Analyze images with OCR and aggregation. Static UI, API-backed.</p>
+        {% if available.a3 %}
+          <a class="btn" href="/kpi-3a/">Open</a>
+        {% else %}
+          <span class="btn disabled">Unavailable</span>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <h2>Owner & KPI (3c)</h2>
+        <p>Upload pages (page_XXX.png) and view extracted tables and signature checks.</p>
+        {% if available.c3 %}
+          <a class="btn" href="/owner-kpi-3c/">Open</a>
+        {% else %}
+          <span class="btn disabled">Unavailable</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</body>
+<script>
+// No JS yet
+</script>
+</html>
+
+

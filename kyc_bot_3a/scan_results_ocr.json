@@ -1,0 +1,226 @@
+{
+  "images": [
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_001.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": false,
+        "has_kpi_terms": false,
+        "has_cheque_terms": true,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": true,
+        "has_pan_terms": false,
+        "pan_numbers": []
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_002.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": false,
+        "has_kpi_terms": false,
+        "has_cheque_terms": true,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": false,
+        "has_pan_terms": false,
+        "pan_numbers": []
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_003.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": true,
+        "has_kpi_terms": false,
+        "has_cheque_terms": false,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": false,
+        "has_pan_terms": true,
+        "pan_numbers": [
+          "CREPP6354H"
+        ]
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_004.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": true,
+        "has_kpi_terms": true,
+        "has_cheque_terms": true,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": true,
+        "has_pan_terms": true,
+        "pan_numbers": [
+          "CREPP6354H"
+        ]
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_005.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": true,
+        "has_kpi_terms": false,
+        "has_cheque_terms": false,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": false,
+        "has_pan_terms": true,
+        "pan_numbers": [
+          "ADTPM1306P"
+        ]
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_006.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": true,
+        "has_kpi_terms": false,
+        "has_cheque_terms": true,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": true,
+        "has_pan_terms": true,
+        "pan_numbers": [
+          "ADTPM1306P"
+        ]
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_007.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": true,
+        "has_kpi_terms": false,
+        "has_cheque_terms": true,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": true,
+        "has_pan_terms": true,
+        "pan_numbers": [
+          "ADTPM1306P"
+        ]
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_001.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": false,
+        "has_kpi_terms": false,
+        "has_cheque_terms": true,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": true,
+        "has_pan_terms": true,
+        "pan_numbers": []
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_002.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": true,
+        "has_kpi_terms": false,
+        "has_cheque_terms": false,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": false,
+        "has_pan_terms": true,
+        "pan_numbers": [
+          "ACYPN4894P"
+        ]
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_003.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": false,
+        "has_kpi_terms": false,
+        "has_cheque_terms": true,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": false,
+        "has_pan_terms": false,
+        "pan_numbers": []
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_004.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": true,
+        "has_kpi_terms": false,
+        "has_cheque_terms": false,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": false,
+        "has_pan_terms": true,
+        "pan_numbers": [
+          "BESPA3663N"
+        ]
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_005.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": false,
+        "has_kpi_terms": false,
+        "has_cheque_terms": true,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": false,
+        "has_pan_terms": false,
+        "pan_numbers": []
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_006.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": false,
+        "has_kpi_terms": false,
+        "has_cheque_terms": false,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": false,
+        "has_pan_terms": false,
+        "pan_numbers": []
+      }
+    },
+    {
+      "image": "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_007.png",
+      "flags": {
+        "is_kannada": false,
+        "has_pan": false,
+        "has_kpi_terms": true,
+        "has_cheque_terms": true,
+        "has_naukar_terms": false,
+        "has_licensee_owner_terms": true,
+        "has_pan_terms": true,
+        "pan_numbers": []
+      }
+    }
+  ],
+  "candidates": {
+    "naukar_nama": [],
+    "kpi_letter": [],
+    "pan_of_kpi": [
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_003.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_004.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_005.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_006.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_007.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_001.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_002.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_004.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_007.png"
+    ],
+    "cheque": [
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_001.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_002.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_004.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_006.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3a.KPI - 2049/page_007.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_001.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_003.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_005.png",
+      "/Users/namanvikram/Downloads/kyc_bot_3a/output/3b.Licensee & KPI - 5488/page_007.png"
+    ]
+  }
+}

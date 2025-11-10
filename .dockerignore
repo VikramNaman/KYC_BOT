@@ -1,0 +1,29 @@
+.git
+.gitignore
+.venv
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.sqlite
+*.db
+node_modules/
+dist/
+build/
+
+# Big runtime/output dirs
+**/uploads/**
+**/output/**
+**/output_text/**
+**/output_vision/**
+**/ocr_texts/**
+
+# OS/editor junk
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+

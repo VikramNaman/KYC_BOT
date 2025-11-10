@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KYC Basic - Result</title>
+  <style>
+    body { font-family: -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 2rem; color: #111; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    h1 { margin: 0 0 1rem; font-size: 1.5rem; }
+    h2 { margin-top: 1.5rem; font-size: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+    th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+    th { background: #f8fafc; }
+    .tag-ok { color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: .15rem .5rem; border-radius: 9999px; font-size: .85rem; }
+    .tag-fail { color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; padding: .15rem .5rem; border-radius: 9999px; font-size: .85rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    details { margin-top: .75rem; }
+    summary { cursor: pointer; }
+  </style>
+  <script>
+    function copyToClipboard(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      navigator.clipboard.writeText(el.textContent || '').catch(()=>{});
+    }
+  </script>
+  </head>
+<body>
+  <div class="container">
+    <h1>KYC Result</h1>
+    <div class="muted">Threshold: {{ threshold }}%</div>
+
+    <h2>Extracted Normalized Data</h2>
+    <table>
+      <tbody>
+        <tr><th>PAN Number</th><td class="mono">{{ parsed.pan_number }}</td></tr>
+        <tr><th>License PAN</th><td class="mono">{{ parsed.lic_pan }}</td></tr>
+        <tr><th>PAN Name (Normalized)</th><td>{{ parsed.pan_norm }}</td></tr>
+        <tr><th>License Name (Normalized)</th><td>{{ parsed.lic_norm }}</td></tr>
+        <tr><th>Cheque Name (Normalized)</th><td>{{ parsed.cheque_norm }}</td></tr>
+        <tr><th>Account Number</th><td class="mono">{{ parsed.acc_no }}</td></tr>
+        <tr><th>IFSC</th><td class="mono">{{ parsed.ifsc }}</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Matching Report</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Result</th></tr></thead>
+      <tbody>
+        {% for k, v in report.items() %}
+          {% if k == "Decision Flags" %}
+            {% for fk, fv in v.items() %}
+              <tr><td>{{ fk }}</td><td>{% if fv %}<span class="tag-ok">True</span>{% else %}<span class="tag-fail">False</span>{% endif %}</td></tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td>{{ k }}</td>
+              <td>
+                {% if 'Score' in k %}
+                  {{ '%.2f%%' % (v|float) }}
+                {% else %}
+                  {% if v is boolean %}
+                    {% if v %}<span class="tag-ok">True</span>{% else %}<span class="tag-fail">False</span>{% endif %}
+                  {% else %}
+                    {{ v }}
+                  {% endif %}
+                {% endif %}
+              </td>
+            </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <details>
+      <summary>Raw OCR Text (first 4000 chars each)</summary>
+      <h3>PAN</h3>
+      <pre id="raw_pan">{{ raw.pan }}</pre>
+      <button onclick="copyToClipboard('raw_pan')">Copy PAN</button>
+      <h3>License</h3>
+      <pre id="raw_lic">{{ raw.license }}</pre>
+      <button onclick="copyToClipboard('raw_lic')">Copy License</button>
+      <h3>Cheque</h3>
+      <pre id="raw_chq">{{ raw.cheque }}</pre>
+      <button onclick="copyToClipboard('raw_chq')">Copy Cheque</button>
+    </details>
+
+    <p style="margin-top:2rem;">
+      <a href="/kyc-basic">← New run</a> ·
+      <a href="/">Back to portal</a>
+    </p>
+  </div>
+</body>
+</html>
+
+

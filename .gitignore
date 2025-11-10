@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+**/__pycache__/**
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Virtual envs
+.venv/
+*/.venv/
+**/.venv/**
+env/
+venv/
+
+# Caches and large artifacts
+.cache/
+**/.cache/**
+*.pt
+*.pth
+*.bin
+*.dylib
+*.so
+
+# Project outputs
+uploads/
+**/uploads/**
+output/
+**/output/**
+output_text/
+output_vision/
+ocr_texts/
+**/ocr_texts/**
+output_vision/
+
+# Node/Frontend (if any)
+node_modules/
+dist/
+build/
+
+# OS/Editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+

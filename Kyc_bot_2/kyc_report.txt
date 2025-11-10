@@ -1,0 +1,7 @@
+KYC Validation Summary
+- Excise vs PAN match: OK - Excise PAN matches owner PAN
+- Owner PAN captured: OK - Owner PAN(s) captured
+- Cheque name matches PAN/GST: OK - Cheque name matches PAN name
+- Agreement links to Excise: OK - Agreement licensee matches excise record
+- GST names captured: OK - GST legal/trade name captured
+- Other state licenses: FAIL - Not verifiable without state license registry access

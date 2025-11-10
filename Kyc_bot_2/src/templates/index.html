@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KYC Bot - Upload</title>
+  <style>
+    body { font-family: -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 2rem; color: #111; }
+    .card { max-width: 720px; margin: 0 auto; padding: 1.5rem; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.04); }
+    h1 { margin: 0 0 1rem; font-size: 1.5rem; }
+    label { display: block; margin: 1rem 0 .5rem; font-weight: 600; }
+    input[type="file"] { width: 100%; padding: .75rem; border: 1px solid #e5e7eb; border-radius: 8px; }
+    input[type="text"] { width: 100%; padding: .75rem; border: 1px solid #e5e7eb; border-radius: 8px; }
+    .hint { color: #6b7280; font-size: .875rem; }
+    button { margin-top: 1rem; background: #0ea5e9; color: white; border: none; padding: .75rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #0284c7; }
+  </style>
+  <script>
+    function onSelectChange() {
+      const input = document.getElementById('files');
+      const list = document.getElementById('fileList');
+      list.innerHTML = '';
+      for (const f of input.files) {
+        const li = document.createElement('li');
+        li.textContent = f.name;
+        list.appendChild(li);
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="card">
+    <h1>Upload KYC Images</h1>
+    <p class="hint">Select your PAN, GST, Cheque, Excise License, and Agreement images. You can upload multiple files together.</p>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+      <label for="files">Images</label>
+      <input id="files" name="files" type="file" accept=".jpg,.jpeg,.png,.webp" multiple onchange="onSelectChange()">
+      <ul id="fileList" class="hint"></ul>
+
+      <label for="gst_name_characters">Optional allowed characters for name matching (GST)</label>
+      <input id="gst_name_characters" name="gst_name_characters" type="text" placeholder="e.g. abcdefghijklmnopqrstuvwxyz">
+      <p class="hint">Leave blank to use default behavior.</p>
+
+      <button type="submit">Process</button>
+    </form>
+    <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e5e7eb;">
+    <h1>Or Process Existing Project Images</h1>
+    <p class="hint">Use the images already present in your project folder (auto-detected).</p>
+    <a href="/process-existing"><button type="button">Process Existing</button></a>
+  </div>
+</body>
+</html>
+
+

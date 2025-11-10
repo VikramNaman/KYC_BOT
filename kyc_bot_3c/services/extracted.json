@@ -1,0 +1,63 @@
+{
+  "partners": {
+    "kavitha": {
+      "name_on_excise": true,
+      "pan_on_excise": null,
+      "pan_on_pan_card": "FCEPK3465C"
+    },
+    "ramesh": {
+      "name_on_excise": true,
+      "pan_on_excise": null,
+      "pan_on_pan_card": "AIBPR1457R"
+    }
+  },
+  "operator": {
+    "venugopal": {
+      "name_on_declarations": true,
+      "pan_on_declarations": false,
+      "pan_on_pan_card": true
+    }
+  },
+  "gst": {
+    "legal_name": "HOTEL NAGARJUNA",
+    "trade_name": "HOTEL NAGARJUNA",
+    "gstin": "N/A - Not found in OCR",
+    "business_pan": "N/A - Not found in OCR",
+    "business_pan_source": "na",
+    "legal_vs_trade_match": true,
+    "pan_component_match": false
+  },
+  "naukar_nama": {
+    "valid_period_text": "2024-2025",
+    "valid_for_2024_2025": true,
+    "licensee_or_partner_mentioned": true
+  },
+  "kpi": {
+    "names_from_letter": [
+      "N. Venugopal",
+      "Mukesh"
+    ],
+    "venugopal": {
+      "pan": "AJGPV5841F",
+      "account_no": "10694100006694",
+      "ifsc": "PKGB0010694",
+      "bank_branch": "KOLAR-KEELUKOTE ( 694)",
+      "account_name": "N/A - Not found in OCR",
+      "present_in_naukar": false
+    },
+    "mukesh": {
+      "pan": "CGRPM2984A",
+      "account_no": "64125448966",
+      "ifsc": "SBIN0061689",
+      "bank_branch": "N/A - Not found in OCR",
+      "account_name": "N/A - Not found in OCR",
+      "present_in_naukar": true
+    }
+  },
+  "signatures": {
+    "kpi_vs_pan": {
+      "similarity": 0.0,
+      "status": "Signature compare skipped (cv2 not available)"
+    }
+  }
+}

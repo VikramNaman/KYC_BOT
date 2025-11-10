@@ -1,0 +1,53 @@
+KSBCL GSTIN No: 29AACCK1421A1Z7	
+FSSAI No: 10014043001698	
+KSBCL - KOLAR	
+KSBCL Liquor Depot	
+Plot No. 15A, Tamaka Industrial Area,	
+National Highway-75 Bypass	
+Bill Of Invoice	
+PartyID	: 43288	Invoice No: SKLR24006759	
+Party Name : HOTEL NAGARJUNA	
+Date	:06/08/2024	
+Permit No: 006759	Valid Date: 06/08/2024	
+Validity: 06/08/2024	
+Party GSTIN: 29AABH13016122	
+Range : Kolar	
+Municipal E-Property No: 1-4-2-	
+121, 1-3-627-151, 1-4-2-120, 1-3-	Taluk	
+627-150. A R No-1, Municipal	District: Kolar	
+Assessment A R No-12, 1st Block,	Vehicle: KA-07-2-4544	
+Ward No-1, Mulbagal Main Road,	P.A.N	: AABFH1301E	
+Item Name	Size(al) Rate for CB CBs Btls Amount(Rs.)	
+No.	
+3272.73	
+1 Bro Code EL Classico-F/W	375.00	3272.73	1	0	
+375MLx24Btls (0634)	
+2 After Dark Premium Grain Whisky	750.00	15796.59	6 X 7898.30	
+750MLx12Btls(0537)	
+- 5099.87	
+3 Black Dog Centenary	Black Reserve Aged &	60.00	30599.24	25	
+Rare Blended Scotch Whisky-PET	
+60ML×150P.Btls (0020)	
+4 Dewars Blended Scotch Whisky White Label	750.00	30589.09	0	3 Г 7647.27	
+Classic 750MLx12Btls (0057)	
+3 Х 3949.15	
+5 Fireball Cinnamon Whisky 750ML (0067)	750.00	15796.59	
+6 Haywards Cheers Whisky-Tetra Pak	180.00	3488.52	2	0 + 6977.04	
+180MLx48T.Packs 0544)	
+7 Johnnie Walker Black Label Blended Scotch 750.00	77922.46	0	1 + 6493.54	
+Whisky 750ML (0866)	
+8 Original Choice Deluxe Whisky-Aseptic	90.00	3488.52	10	0 + 34885.20	
+Brick Pack 90ML×96ABP(0548)	
+9 Royal Challenge Premium Select Whisky	180.00	16716.04	1	0 * 16716.04	
+180MLx48Btls(0020)	
+10 Seagram's 100 Pipers Deluxe Blended Scotch 750.00	30598.23	3 t	7649.56	
+Whisky 750ML (0091)	
+11 Seagram's Imperial Blue Superior Grain	180.00	11207.04	2	0 X 22414.08	
+Whisky 180ML (0091)	1	0 X 11623.83	
+12 Seagram's Imperial Blue Superior Grain	375.00	11623.83	
+Whisky 375ML (0091)	180.00	16717.05	0 X 16717.05	
+13 Seagram's Royal Stag Deluxe Whisky	
+180ML (0091)	180.00	29498.37	0	12 X 7374.59	
+14 Teacher's Highland Cream Blended Scotch	Whisky-Pet 180MLx48Btls (0686)	
+2 > 5099.87	
+15 Vat 69 Blended Scotch Whisky	750MLx12Btls(0020)	750.00	30599.24	

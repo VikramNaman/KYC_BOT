@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KYC Bot - Verification UI</title>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; color: #111827; }
+    h1 { font-size: 20px; margin: 0 0 16px; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    label { font-size: 14px; color: #374151; }
+    input[type="text"], input[type="number"] { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; }
+    input[type="file"] { padding: 6px 0; }
+    button { background: #2563eb; color: white; border: none; border-radius: 6px; padding: 10px 14px; cursor: pointer; }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+    table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px; font-size: 13px; vertical-align: top; }
+    th { background: #f3f4f6; text-align: left; }
+    .muted { color: #6b7280; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .status { margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <h1>KYC Bot - Verification UI</h1>
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label>Upload Images (PNG/JPG/PDF)</label><br />
+        <input id="files" type="file" accept=".png,.jpg,.jpeg,.pdf" multiple />
+      </div>
+      <div>
+        <label>KPI Name (optional)</label><br />
+        <input id="kpiName" type="text" placeholder="Known KPI Name" />
+      </div>
+      <div>
+        <label>Licensee Name (optional)</label><br />
+        <input id="licenseeName" type="text" placeholder="Known Licensee/Trade Name" />
+      </div>
+      <div>
+        <label>Match Threshold</label><br />
+        <input id="matchThreshold" type="number" min="0" max="100" value="70" />
+      </div>
+      <div>
+        <label><input id="signatures" type="checkbox" /> Compute signature similarity</label>
+      </div>
+      <div>
+        <label><input id="useManual" type="checkbox" /> Use manual vision texts</label>
+      </div>
+    </div>
+    <div style="margin-top: 12px;">
+      <button id="runBtn">Run Verification</button>
+      <span id="status" class="status muted"></span>
+    </div>
+  </div>
+
+  <div id="results"></div>
+
+  <script>
+    const el = (sel) => document.querySelector(sel);
+    const results = el('#results');
+    const statusEl = el('#status');
+
+    function toTable(title, rows) {
+      if (!rows || rows.length === 0) return '';
+      const cols = Array.from(
+        rows.reduce((set, r) => { Object.keys(r || {}).forEach(k => set.add(k)); return set; }, new Set())
+      );
+      const head = cols.map(c => `<th>${c}</th>`).join('');
+      const body = rows.map(r => `<tr>${cols.map(c => `<td>${(r && r[c]) ?? ''}</td>`).join('')}</tr>`).join('');
+      return `
+        <div class="card">
+          <h2 style="font-size:16px;margin:0 0 8px;">${title}</h2>
+          <div style="overflow:auto">
+            <table>
+              <thead><tr>${head}</tr></thead>
+              <tbody>${body}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function render(tables) {
+      const blocks = [];
+      if (tables.summary) blocks.push(toTable('Summary', [tables.summary]));
+      if (tables.documents && tables.documents.length) blocks.push(toTable('Documents', tables.documents));
+      if (tables.kpi && tables.kpi.length) blocks.push(toTable('KPI', tables.kpi));
+      if (tables.licensee && tables.licensee.length) blocks.push(toTable('Licensee', tables.licensee));
+      if (tables.cheque && tables.cheque.length) blocks.push(toTable('Cheque', tables.cheque));
+      if (tables.naukar_nama && tables.naukar_nama.length) blocks.push(toTable('NaukarNama', tables.naukar_nama));
+      if (tables.signatures && tables.signatures.length) blocks.push(toTable('Signatures', tables.signatures));
+      results.innerHTML = blocks.join('\n');
+    }
+
+    el('#runBtn').addEventListener('click', async () => {
+      const files = el('#files').files;
+      if (!files || files.length === 0) {
+        alert('Please select at least one image or PDF.');
+        return;
+      }
+      const form = new FormData();
+      for (const f of files) form.append('files', f);
+      const kpiName = el('#kpiName').value.trim();
+      const licenseeName = el('#licenseeName').value.trim();
+      const matchThreshold = el('#matchThreshold').value;
+      const signatures = el('#signatures').checked;
+      const useManual = el('#useManual').checked;
+      if (kpiName) form.append('kpi_name', kpiName);
+      if (licenseeName) form.append('licensee_name', licenseeName);
+      form.append('match_threshold', matchThreshold || '70');
+      if (signatures) form.append('signatures', 'true');
+      if (useManual) form.append('use_manual_texts', 'true');
+
+      results.innerHTML = '';
+      statusEl.textContent = 'Processing...';
+      el('#runBtn').disabled = true;
+      try {
+        const res = await fetch('/api/process', {
+          method: 'POST',
+          body: form
+        });
+        if (!res.ok) {
+          const txt = await res.text();
+          throw new Error(txt || 'Request failed');
+        }
+        const data = await res.json();
+        render(data.tables || {});
+        statusEl.textContent = 'Done';
+      } catch (e) {
+        console.error(e);
+        statusEl.textContent = 'Error: ' + e.message;
+      } finally {
+        el('#runBtn').disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
+
+

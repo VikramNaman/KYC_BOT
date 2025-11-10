@@ -1,0 +1,87 @@
+{
+  "extracted": {
+    "owner_pans": [
+      {
+        "name": "MAHENDRA S",
+        "pan": "EQUPM3174R"
+      },
+      {
+        "name": "DEVEGOWDA",
+        "pan": "ADOPG2557P"
+      }
+    ],
+    "excise": {
+      "license_number": "MYRD0461",
+      "licensee_name": "DEVEGOWDA",
+      "pan_in_document": [
+        "ADOPG2557P"
+      ],
+      "validity_text": "6. This licence shall be valid till 30/06/2030, subject to annual payment of licence fee"
+    },
+    "gst": {
+      "gstin": "29ADOPG2557P1ZS",
+      "legal_name": "DEVEGOWDA",
+      "trade_name": "SIRI COMFORTS"
+    },
+    "cheque": {
+      "account_name": "MAHENDRA S",
+      "account_number": "38797327904",
+      "ifsc": "SBIN0040198",
+      "branch": null
+    },
+    "agreement": {
+      "licensee_name": "MAHENDRA S",
+      "license_number": "IN-KA11016832533210X",
+      "agreement_date": "26-09-2026",
+      "validity_text": "Expiry on 26-09-2026",
+      "first_party": "DEVEGOWDA",
+      "second_party": "MAHENDRA S"
+    }
+  },
+  "validations": {
+    "pan_vs_excise": {
+      "success": true,
+      "reason": "Excise PAN matches owner PAN"
+    },
+    "owner_pan_present": {
+      "success": true,
+      "reason": "Owner PAN(s) captured"
+    },
+    "cheque_name_match": {
+      "success": true,
+      "reason": "Cheque name matches PAN name"
+    },
+    "agreement_link": {
+      "success": true,
+      "reason": "Agreement licensee matches excise record"
+    },
+    "gst_capture": {
+      "success": true,
+      "reason": "GST legal/trade name captured"
+    },
+    "other_state_licenses": {
+      "success": false,
+      "reason": "Not verifiable without state license registry access"
+    }
+  },
+  "signature_verification": [
+    {
+      "comparison": "Licensee (Devegowda) PAN vs Form2",
+      "similarity_score": 0.447,
+      "status": "Mismatch / Low Confidence",
+      "error": null
+    },
+    {
+      "comparison": "Owner (Mahendra) PAN vs Agreement",
+      "similarity_score": 0.371,
+      "status": "Mismatch / Low Confidence",
+      "error": null
+    },
+    {
+      "comparison": "Licensee PAN vs Agreement",
+      "similarity_score": 0.371,
+      "status": "Mismatch / Low Confidence",
+      "error": null
+    }
+  ]
+}

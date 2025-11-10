@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KYC Bot - Report</title>
+  <style>
+    body { font-family: -apple-system, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 2rem; color: #111; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    h1 { margin: 0 0 1rem; font-size: 1.75rem; }
+    h2 { margin-top: 2rem; font-size: 1.25rem; }
+    .actions { margin: 1rem 0 2rem; display: flex; gap: .75rem; }
+    a.button { background: #0ea5e9; color: white; text-decoration: none; padding: .5rem .75rem; border-radius: 8px; font-weight: 600; }
+    a.button:hover { background: #0284c7; }
+    table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+    th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+    th { background: #f8fafc; }
+    .tag-ok { color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: .15rem .5rem; border-radius: 9999px; font-size: .85rem; }
+    .tag-fail { color: #991b1b; background: #fef2f2; border: 1px solid #fecaca; padding: .15rem .5rem; border-radius: 9999px; font-size: .85rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>KYC Validation Report</h1>
+    <div class="actions">
+      <a class="button" href="/">← New Upload</a>
+      {% if xlsx_name %}
+      <a class="button" href="/download/{{ xlsx_name }}">Download XLSX</a>
+      {% endif %}
+    </div>
+
+    <h2>Validations</h2>
+    <table>
+      <thead>
+        <tr><th>Key</th><th>Status</th><th>Reason</th></tr>
+      </thead>
+      <tbody>
+      {% for key, v in report.validations.items() %}
+        <tr>
+          <td class="mono">{{ key }}</td>
+          <td>
+            {% if v.success %}
+              <span class="tag-ok">OK</span>
+            {% else %}
+              <span class="tag-fail">FAIL</span>
+            {% endif %}
+          </td>
+          <td>{{ v.reason }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+
+    <h2>Owner PANs</h2>
+    <table>
+      <thead><tr><th>Name</th><th>PAN</th></tr></thead>
+      <tbody>
+        {% for p in (report.extracted.owner_pans or []) %}
+        <tr><td>{{ p.name }}</td><td class="mono">{{ p.pan }}</td></tr>
+        {% endfor %}
+        {% if not report.extracted.owner_pans %}
+        <tr><td colspan="2">Empty</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <h2>Excise</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Value</th></tr></thead>
+      <tbody>
+        {% if report.extracted.excise %}
+          {% for k, v in report.extracted.excise.items() %}
+            <tr><td class="mono">{{ k }}</td><td>{{ v }}</td></tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="2">Empty</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <h2>GST</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Value</th></tr></thead>
+      <tbody>
+        {% if report.extracted.gst %}
+          {% for k, v in report.extracted.gst.items() %}
+            <tr><td class="mono">{{ k }}</td><td>{{ v }}</td></tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="2">Empty</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <h2>Cheque</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Value</th></tr></thead>
+      <tbody>
+        {% if report.extracted.cheque %}
+          {% for k, v in report.extracted.cheque.items() %}
+            <tr><td class="mono">{{ k }}</td><td>{{ v }}</td></tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="2">Empty</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    <h2>Agreement</h2>
+    <table>
+      <thead><tr><th>Field</th><th>Value</th></tr></thead>
+      <tbody>
+        {% if report.extracted.agreement %}
+          {% for k, v in report.extracted.agreement.items() %}
+            <tr><td class="mono">{{ k }}</td><td>{{ v }}</td></tr>
+          {% endfor %}
+        {% else %}
+          <tr><td colspan="2">Empty</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+
+    {% if report.signature_verification %}
+    <h2>Signatures</h2>
+    <table>
+      <thead><tr><th>Comparison</th><th>Similarity Score</th><th>Status</th><th>Error</th></tr></thead>
+      <tbody>
+        {% for item in report.signature_verification %}
+        <tr>
+          <td>{{ item.comparison }}</td>
+          <td>{{ item.similarity_score }}</td>
+          <td>{{ item.status }}</td>
+          <td>{{ item.error }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </div>
+</body>
+</html>
+
+
